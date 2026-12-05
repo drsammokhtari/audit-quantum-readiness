@@ -31,7 +31,7 @@ Every public-key use gets exactly one class:
 
 ### 1. Inventory
 
-Search each surface below with the patterns in [surfaces.md](surfaces.md). Read the file at every hit; a grep match alone is not a finding. Skip vendored and generated trees (`node_modules`, `vendor`, `dist`, `build`, `.git`) except to read a dependency's version.
+Search each surface below with the patterns in [surfaces.md](references/surfaces.md). Read the file at every hit; a grep match alone is not a finding. Skip vendored and generated trees (`node_modules`, `vendor`, `dist`, `build`, `.git`) except to read a dependency's version.
 
 - **Key exchange** — TLS groups and curves, SSH `KexAlgorithms`, ECDH/DH calls, KEM calls, VPN and mesh config, JWE key-agreement algorithms.
 - **Signatures** — sign and verify calls, JWT/JWS `alg` values, code and artifact signing, commit signing config.
@@ -43,7 +43,7 @@ Search each surface below with the patterns in [surfaces.md](surfaces.md). Read 
 
 Never open a private key. Read a certificate's or public key's algorithm with `openssl x509 -noout -text`, `openssl pkey -pubin -noout -text` or `ssh-keygen -l -f`. If a private key is tracked in git, record its path as a finding without reading it.
 
-For what a library or server version supports, start from [support.md](support.md), then confirm against that version's own documentation or changelog. Do not answer from memory.
+For what a library or server version supports, start from [support.md](references/support.md), then confirm against that version's own documentation or changelog. Do not answer from memory.
 
 Record each finding as: `file:line`, surface, use (key exchange or signature), algorithm and size, class, and whether the algorithm is set in this repo or inherited from a default.
 
@@ -51,7 +51,7 @@ Record each finding as: `file:line`, surface, use (key exchange or signature), a
 
 ### 2. Report
 
-Write `audit-quantum-readiness/report.md` from [report-template.md](report-template.md). The plan lists every `flagged` finding and every `stopgap` key exchange, in this order:
+Write `audit-quantum-readiness/report.md` from [report-template.md](references/report-template.md). The plan lists every `flagged` finding and every `stopgap` key exchange, in this order:
 
 1. Key exchange. Recorded traffic can be decrypted later, so this is first.
 2. Authentication: CA roots and intermediates, leaf certificates, code and artifact signing keys, SSH host and user keys.
@@ -69,4 +69,4 @@ Give the user the summary counts, the plan, and the path to the report.
 
 Ask: "Do you want me to start opening PRs to migrate from classical to post-quantum crypto?" Stop here until the user answers.
 
-On yes, read [migrate.md](migrate.md) and follow it. On no, end.
+On yes, read [migrate.md](references/migrate.md) and follow it, taking algorithm names and config syntax from [support.md](references/support.md). On no, end.

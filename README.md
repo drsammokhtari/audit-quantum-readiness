@@ -35,10 +35,14 @@ npx skills add drsammokhtari/audit-quantum-readiness
 Or by hand, for Claude Code:
 
 ```bash
-git clone https://github.com/drsammokhtari/audit-quantum-readiness ~/.claude/skills/audit-quantum-readiness
+git clone https://github.com/drsammokhtari/audit-quantum-readiness
 ```
 
-For another agent, clone into that agent's skills folder (for example `~/.agents/skills/` or `~/.cursor/skills/`).
+```bash
+cp -R audit-quantum-readiness/skills/audit-quantum-readiness ~/.claude/skills/
+```
+
+For another agent, copy the same folder into that agent's skills folder (for example `~/.agents/skills/` or `~/.cursor/skills/`).
 
 ## Use
 
@@ -62,19 +66,21 @@ If your organization follows a policy such as CNSA 2.0, say so in the same messa
 ## Limits
 
 - It reads the repo. It does not probe live endpoints, and it cannot see keys held in an HSM or KMS, or peers outside the repo. The report lists these under "Not checked".
-- `support.md` records where post-quantum support landed in common libraries and servers. Support changes quickly, so the skill is told to confirm each row against the documentation of the version you pin. Corrections are welcome as pull requests.
+- `references/support.md` records where post-quantum support landed in common libraries and servers. Support changes quickly, so the skill is told to confirm each row against the documentation of the version you pin. Corrections are welcome as pull requests.
 - Symmetric ciphers and hashes are out of scope, apart from a note on AES-128 and hashes under 256 bits.
 - The audit is a starting point for an engineering plan. It is not a compliance attestation.
 
 ## Files
 
+Everything the agent uses is in `skills/audit-quantum-readiness/`.
+
 | File | Holds |
 | --- | --- |
 | `SKILL.md` | The audit steps and the classes |
-| `surfaces.md` | Search patterns for each surface |
-| `support.md` | Algorithm names and library support |
-| `report-template.md` | The report layout |
-| `migrate.md` | The migration steps, read only after you say yes |
+| `references/surfaces.md` | Search patterns for each surface |
+| `references/support.md` | Algorithm names and library support |
+| `references/report-template.md` | The report layout |
+| `references/migrate.md` | The migration steps, read only after you say yes |
 
 ## License
 

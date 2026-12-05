@@ -1,6 +1,6 @@
 # Migrate
 
-Runs only after the user said yes in step 4 of `SKILL.md`. Work the plan in `audit-quantum-readiness/report.md` top to bottom. Use [support.md](support.md) for algorithm names and config syntax, confirmed against the pinned version's documentation.
+Runs only after the user said yes in step 4 of `SKILL.md`. Work the plan in `audit-quantum-readiness/report.md` top to bottom.
 
 ## Rules for every PR
 
