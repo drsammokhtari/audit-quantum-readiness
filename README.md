@@ -35,14 +35,10 @@ npx skills add drsammokhtari/audit-quantum-readiness
 Or by hand, for Claude Code:
 
 ```bash
-git clone https://github.com/drsammokhtari/audit-quantum-readiness
+git clone https://github.com/drsammokhtari/audit-quantum-readiness ~/.claude/skills/audit-quantum-readiness
 ```
 
-```bash
-cp -R audit-quantum-readiness/skills/audit-quantum-readiness ~/.claude/skills/
-```
-
-For another agent, copy the same folder into that agent's skills folder (for example `~/.agents/skills/` or `~/.cursor/skills/`).
+For another agent, clone into that agent's skills folder (for example `~/.agents/skills/` or `~/.cursor/skills/`).
 
 ## Use
 
@@ -71,8 +67,6 @@ If your organization follows a policy such as CNSA 2.0, say so in the same messa
 - The audit is a starting point for an engineering plan. It is not a compliance attestation.
 
 ## Files
-
-Everything the agent uses is in `skills/audit-quantum-readiness/`.
 
 | File | Holds |
 | --- | --- |
